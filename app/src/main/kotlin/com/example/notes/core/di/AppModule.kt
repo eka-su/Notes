@@ -1,10 +1,14 @@
 package com.example.notes.core.di
 
-import org.koin.dsl.module
 import androidx.room.Room
 import com.example.notes.features.noteslist.data.local.AppDatabase
+import com.example.notes.features.noteslist.data.repository.NotesRepositoryImpl
+import com.example.notes.features.noteslist.domain.repository.NotesRepository
+import com.example.notes.features.noteslist.domain.usecase.DeleteNoteUseCase
+import com.example.notes.features.noteslist.domain.usecase.GetNotesUseCase
+import com.example.notes.features.noteslist.domain.usecase.SaveNoteUseCase
 import org.koin.android.ext.koin.androidContext
-
+import org.koin.dsl.module
 object AppModule {
 
     val databaseModule = module {
@@ -26,7 +30,16 @@ object AppModule {
     private val viewModelModule = module {
     }
 
-    private val useCaseModule = module {
+    val repositoryModule = module {
+        single<NotesRepository> {
+            NotesRepositoryImpl(get())
+        }
+    }
+
+    val useCaseModule = module {
+        factory { GetNotesUseCase(get()) }
+        factory { SaveNoteUseCase(get()) }
+        factory { DeleteNoteUseCase(get()) }
     }
 
     val modules = listOf(
