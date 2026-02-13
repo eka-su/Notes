@@ -14,7 +14,8 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 @Composable
 fun NotesGrid(
     notes: List<Note>,
-    onDelete: (Note) -> Unit
+    onDelete: (Note) -> Unit,
+    onNoteClick: (Note) -> Unit
 ) {
     LazyVerticalStaggeredGrid(
         columns = StaggeredGridCells.Fixed(2),
@@ -24,7 +25,11 @@ fun NotesGrid(
         verticalItemSpacing = 12.dp
     ) {
         items(notes, key = { it.id }) { note ->
-            NoteCard(note, onDelete = { onDelete(note) })
+            NoteCard(
+                note = note,
+                onDelete = { onDelete(note) },
+                onClick = { onNoteClick(note) }
+            )
         }
     }
 }

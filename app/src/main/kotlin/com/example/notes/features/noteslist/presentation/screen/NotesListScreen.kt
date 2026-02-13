@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.notes.core.navigation.Router
 import com.example.notes.features.noteslist.domain.model.FilterOptions
 import com.example.notes.features.noteslist.presentation.component.FloatingAddButton
 import com.example.notes.features.noteslist.presentation.component.NotesAppBar
@@ -20,6 +21,7 @@ import com.example.notes.features.noteslist.presentation.viewmodel.NotesListView
 @Composable
 fun NotesListScreen(
     viewModel: NotesListViewModel,
+    router: Router,
     onAddNote: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
@@ -49,7 +51,13 @@ fun NotesListScreen(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            NotesGrid(notes = notes, onDelete = { viewModel.deleteNote(it) })
+            NotesGrid(
+                notes = notes,
+                onDelete = { note -> viewModel.deleteNote(note) },
+                onNoteClick = { note ->
+                    router.openNoteDetail(note.id)}
+            )
+
         }
     }
 }

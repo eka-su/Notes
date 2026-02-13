@@ -1,4 +1,4 @@
-package com.example.notes.features.noteslist.domain.usecase
+package com.example.notes.features.noteedit.domain.usecase
 
 import com.example.notes.features.noteslist.domain.model.Note
 import com.example.notes.features.noteslist.domain.repository.NotesRepository

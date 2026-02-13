@@ -29,7 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 fun NoteCard(
     note: Note,
     onDelete: () -> Unit,
-    onClick: () -> Unit = {}
+    onClick: () -> Unit = {},
 ) {
     var showMenu by remember { mutableStateOf(false) }
 

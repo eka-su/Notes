@@ -31,6 +31,7 @@ material3 = "1.4.0"
 
 threetenabp = "1.4.4"
 foundation = "1.10.2"
+runtime = "1.10.2"
 
 [libraries]
 # Core AndroidX
@@ -75,6 +76,7 @@ androidx-material3 = { group = "androidx.compose.material3", name = "material3",
 
 threetenabp = { group = "com.jakewharton.threetenabp", name = "threetenabp", version.ref = "threetenabp" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
